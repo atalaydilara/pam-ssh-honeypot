@@ -1,0 +1,23 @@
+﻿# Compiled files
+*.o
+*.so
+*.a
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Databases and logs
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# Temporary archives and backups
+*.tar.gz
+*.bak*
+
+# Secrets and local configuration
+.env
+*.pem
+*.key
