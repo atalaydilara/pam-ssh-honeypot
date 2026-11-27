@@ -8,8 +8,8 @@ Bu proje; **Ubuntu Server** üzerinde **Linux PAM (Pluggable Authentication Modu
 
 Sistem iki ana bileşen üzerinden çalışır:
 
-1. **Ubuntu Server (Saldırı Yakalama & İletim):** SSH servisine gelen her kimlik doğrulama denemesinde (başarılı veya başarısız), PAM katmanına entegre edilen özel modül devreye girer. Saldırganın girdiği kullanıcı adı, parola ve kaynak IP adresini yakalayarak TCP soketi üzerinden Windows sunucusuna iletir.
-2. **Windows Server/İstemci (Kayıt & SIEM İzleme):** Gelen TCP paketlerini dinleyen Python servisi verileri ayrıştırır ve `honeypot-windows.db` SQLite veritabanına yazar. Veritabanı ve log dosyaları **Wazuh FIM (File Integrity Monitoring)** ile izlenir.
+1. **Ubuntu Server (Saldırı Yakalama & İletim):** SSH servisine gelen her kimlik doğrulama denemesinde (başarılı veya başarısız), PAM katmanına entegre edilen özel modül devreye girer. Saldırganın girdiği kullanıcı adı, parola ve kaynak IP adresini yakalayarak TCP soketi üzerinden Windows makinesine iletir.
+2. **Windows (Kayıt & Canlı İzleme):** Gelen TCP paketlerini dinleyen Python alıcı servisi verileri ayrıştırır ve `honeypot-windows.db` SQLite veritabanına kaydeder. Kaydedilen girişimler canlı izleme betiği üzerinden anlık olarak görüntülenir.
 
 ```text
 [ Saldırgan (SSH Brute-Force) ]
@@ -21,7 +21,7 @@ Sistem iki ana bileşen üzerinden çalışır:
 [ Windows: tcp_receiver.py ──► honeypot-windows.db ]
                                        │
                                        ▼
-                        [ watch_logins.py & Wazuh FIM ]
+                              [ watch_logins.py ]
 ```
 
 ---
