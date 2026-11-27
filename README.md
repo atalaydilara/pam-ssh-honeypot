@@ -9,9 +9,12 @@ Linux sistemlerde **PAM (Pluggable Authentication Modules)** mimarisi kullanıla
 3. **Windows Alıcı & SQLite:** Gelen verileri `honeypot-windows.db` veritabanına kaydeder ve canlı olarak listeler.
 4. **Wazuh FIM İzleme:** Veritabanı ve log dosyalarındaki değişiklikler Wazuh Agent üzerinden takip edilir.
 
+---
+
 ## Kurulum ve Çalıştırma
 
 ### 1. Windows Tarafı (Log Alıcı ve İzleme)
+
 Önce gelen bağlantıları dinleyecek alıcıyı başlatın:
 
 ```powershell
